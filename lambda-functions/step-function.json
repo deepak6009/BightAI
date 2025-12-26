@@ -1,0 +1,205 @@
+{
+  "Comment": "Parallel Lambda Analysis for AI Visibility Scan",
+  "StartAt": "ParallelAnalysis",
+  "States": {
+    "ParallelAnalysis": {
+      "Type": "Parallel",
+      "Branches": [
+        {
+          "StartAt": "Lambda0",
+          "States": {
+            "Lambda0": {
+              "Type": "Task",
+              "Resource": "arn:aws:lambda:us-east-1:241533122196:function:aeo-analysis-0",
+              "Parameters": {
+                "scanId.$": "$.scanId",
+                "brandName.$": "$.brandName"
+              },
+              "Retry": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "IntervalSeconds": 2,
+                  "MaxAttempts": 3,
+                  "BackoffRate": 2
+                }
+              ],
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "Lambda0Failed"
+                }
+              ],
+              "End": true
+            },
+            "Lambda0Failed": {
+              "Type": "Pass",
+              "Result": {
+                "status": "failed",
+                "lambdaIndex": 0
+              },
+              "End": true
+            }
+          }
+        },
+        {
+          "StartAt": "Lambda1",
+          "States": {
+            "Lambda1": {
+              "Type": "Task",
+              "Resource": "arn:aws:lambda:us-east-1:241533122196:function:aeo-analysis-1",
+              "Parameters": {
+                "scanId.$": "$.scanId",
+                "brandName.$": "$.brandName"
+              },
+              "Retry": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "IntervalSeconds": 2,
+                  "MaxAttempts": 3,
+                  "BackoffRate": 2
+                }
+              ],
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "Lambda1Failed"
+                }
+              ],
+              "End": true
+            },
+            "Lambda1Failed": {
+              "Type": "Pass",
+              "Result": {
+                "status": "failed",
+                "lambdaIndex": 1
+              },
+              "End": true
+            }
+          }
+        },
+        {
+          "StartAt": "Lambda2",
+          "States": {
+            "Lambda2": {
+              "Type": "Task",
+              "Resource": "arn:aws:lambda:us-east-1:241533122196:function:aeo-analysis-2",
+              "Parameters": {
+                "scanId.$": "$.scanId",
+                "brandName.$": "$.brandName"
+              },
+              "Retry": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "IntervalSeconds": 2,
+                  "MaxAttempts": 3,
+                  "BackoffRate": 2
+                }
+              ],
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "Lambda2Failed"
+                }
+              ],
+              "End": true
+            },
+            "Lambda2Failed": {
+              "Type": "Pass",
+              "Result": {
+                "status": "failed",
+                "lambdaIndex": 2
+              },
+              "End": true
+            }
+          }
+        },
+        {
+          "StartAt": "Lambda3",
+          "States": {
+            "Lambda3": {
+              "Type": "Task",
+              "Resource": "arn:aws:lambda:us-east-1:241533122196:function:aeo-analysis-3",
+              "Parameters": {
+                "scanId.$": "$.scanId",
+                "brandName.$": "$.brandName"
+              },
+              "Retry": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "IntervalSeconds": 2,
+                  "MaxAttempts": 3,
+                  "BackoffRate": 2
+                }
+              ],
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "Lambda3Failed"
+                }
+              ],
+              "End": true
+            },
+            "Lambda3Failed": {
+              "Type": "Pass",
+              "Result": {
+                "status": "failed",
+                "lambdaIndex": 3
+              },
+              "End": true
+            }
+          }
+        },
+        {
+          "StartAt": "Lambda4",
+          "States": {
+            "Lambda4": {
+              "Type": "Task",
+              "Resource": "arn:aws:lambda:us-east-1:241533122196:function:aeo-analysis-4",
+              "Parameters": {
+                "scanId.$": "$.scanId",
+                "brandName.$": "$.brandName"
+              },
+              "Retry": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "IntervalSeconds": 2,
+                  "MaxAttempts": 3,
+                  "BackoffRate": 2
+                }
+              ],
+              "Catch": [
+                {
+                  "ErrorEquals": ["States.ALL"],
+                  "ResultPath": "$.error",
+                  "Next": "Lambda4Failed"
+                }
+              ],
+              "End": true
+            },
+            "Lambda4Failed": {
+              "Type": "Pass",
+              "Result": {
+                "status": "failed",
+                "lambdaIndex": 4
+              },
+              "End": true
+            }
+          }
+        }
+      ],
+      "Next": "Complete"
+    },
+    "Complete": {
+      "Type": "Pass",
+      "Result": {
+        "status": "completed",
+        "message": "Analysis complete"
+      },
+      "End": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "Name": "aeo-score-calculator-trigger",
+  "Description": "Triggers AI Visibility Score calculation every 10 seconds",
+  "ScheduleExpression": "rate(10 seconds)",
+  "State": "ENABLED",
+  "Targets": [
+    {
+      "Id": "1",
+      "Arn": "arn:aws:lambda:us-east-1:YOUR_ACCOUNT_ID:function:aeo-score-calculator",
+      "RetryPolicy": {
+        "MaximumRetryAttempts": 2,
+        "MaximumEventAge": 300
+      }
+    }
+  ],
+  "EventPattern": null,
+  "RoleArn": null
+}

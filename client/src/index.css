@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(224 71% 4%);
+  --color-foreground: hsl(213 31% 91%);
+
+  --color-card: hsl(224 71% 6%);
+  --color-card-foreground: hsl(213 31% 91%);
+
+  --color-popover: hsl(224 71% 5%);
+  --color-popover-foreground: hsl(215 20.2% 65.1%);
+
+  --color-primary: hsl(210 100% 52%);
+  --color-primary-foreground: hsl(210 40% 98%);
+
+  --color-secondary: hsl(222 47% 15%);
+  --color-secondary-foreground: hsl(210 40% 98%);
+
+  --color-muted: hsl(223 47% 15%);
+  --color-muted-foreground: hsl(215 20.2% 65.1%);
+
+  --color-accent: hsl(216 34% 17%);
+  --color-accent-foreground: hsl(210 40% 98%);
+
+  --color-destructive: hsl(0 63% 31%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+
+  --color-border: hsl(216 34% 17%);
+  --color-input: hsl(216 34% 17%);
+  --color-ring: hsl(216 34% 17%);
+
+  --radius-sm: 0.3rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* Custom Utilities for "Deep Tech" feel */
+@layer utilities {
+  .glass-panel {
+    @apply bg-card/50 backdrop-blur-xl border border-white/5 shadow-xl;
+  }
+  
+  .neon-text {
+    text-shadow: 0 0 10px theme('colors.primary.DEFAULT');
+  }
+  
+  .grid-bg {
+    background-size: 50px 50px;
+    background-image: linear-gradient(to right, theme('colors.border') 1px, transparent 1px),
+                      linear-gradient(to bottom, theme('colors.border') 1px, transparent 1px);
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  }
+  
+  .font-brand {
+    font-family: 'Dancing Script', cursive;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    padding: 0.2em 0.4em;
+  }
+}
